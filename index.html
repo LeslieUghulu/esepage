@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ESEOHE — R&B & Soul Artist. New music, tour dates, and bookings.">
+<title>ESEOHE — Official Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0a;--charcoal:#111111;--dark:#1a1a1a;--mid:#2c2c2c;
+  --border:rgba(255,255,255,0.08);--border-hover:rgba(255,255,255,0.18);
+  --white:#f5f0e8;--white-dim:rgba(245,240,232,0.55);--white-faint:rgba(245,240,232,0.12);
+  --gold:#c9a96e;--gold-dim:rgba(201,169,110,0.3);--gold-faint:rgba(201,169,110,0.08);
+  --display:'Cormorant Garamond',Georgia,serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Syne',sans-serif;--nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:var(--sans);font-size:15px;line-height:1.6;overflow-x:hidden;}
+h1{font-family:var(--display)!important;font-weight:300!important;}
+h2,h3{font-family:var(--display)!important;font-weight:300!important;}
+.section-title{font-family:var(--display)!important;font-weight:300!important;}
+.featured-title{font-family:var(--display)!important;font-weight:300!important;}
+.about-bio{font-family:var(--serif)!important;font-style:italic!important;font-size:clamp(1rem,1.8vw,1.2rem)!important;}
+.contact-aside .body-text{font-family:var(--serif)!important;font-style:italic!important;}
+.nl-title{font-family:var(--display)!important;font-weight:300!important;}
+.nl-sub{font-family:var(--serif)!important;font-style:italic!important;}
+.featured-desc{font-family:var(--serif)!important;font-style:italic!important;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--black);}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+::selection{background:var(--gold-dim);color:var(--white);}
+
+/* SCROLL DOTS */
+#scroll-dots{position:fixed;right:1.5rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:200;}
+#scroll-dots button{width:6px;height:6px;border-radius:50%;background:rgba(245,240,232,0.2);border:none;cursor:pointer;padding:0;transition:background 0.3s,transform 0.3s;}
+#scroll-dots button.active{background:var(--gold);transform:scale(1.6);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);transition:background 0.5s,backdrop-filter 0.5s;}
+nav.scrolled{background:rgba(10,10,10,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);border-radius:0 0 20px 20px;}
+.nav-logo{font-family:var(--serif);font-size:1.6rem;font-weight:300;letter-spacing:0.25em;color:var(--white);text-decoration:none;transition:color 0.3s;}
+.nav-logo:hover{color:var(--gold);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center;}
+.nav-links a,.nav-link-btn{font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:color 0.3s;position:relative;background:none;border:none;cursor:pointer;font-family:var(--sans);padding:0;}
+.nav-links a::after,.nav-link-btn::after{content:'';position:absolute;bottom:-4px;left:0;right:100%;height:1px;background:var(--gold);transition:right 0.3s;}
+.nav-links a:hover,.nav-link-btn:hover{color:var(--white);}
+.nav-links a:hover::after,.nav-link-btn:hover::after{right:0;}
+.mobile-menu-btn{font-family:var(--serif);font-size:2.5rem;font-weight:300;letter-spacing:0.1em;color:var(--white-dim);background:none;border:none;cursor:pointer;transition:color 0.3s,transform 0.3s;padding:0;}
+.mobile-menu-btn:hover{color:var(--gold);transform:translateX(8px);}
+.nav-contact-btn{border:1px solid var(--gold)!important;padding:0.4rem 1.1rem!important;border-radius:100px!important;color:var(--gold)!important;background:transparent!important;transition:background 0.3s,color 0.3s,transform 0.2s!important;}
+.nav-contact-btn:hover{background:var(--gold)!important;color:var(--black)!important;transform:translateY(-1px);}
+.nav-contact-btn::after{display:none!important;}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.nav-hamburger span{display:block;width:24px;height:1px;background:var(--white);transition:transform 0.3s,opacity 0.3s;}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:99;background:rgba(10,10,10,0.98);flex-direction:column;align-items:center;justify-content:center;gap:2rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a,.mobile-menu-btn{font-family:var(--serif);font-size:2.5rem;font-weight:300;letter-spacing:0.1em;color:var(--white-dim);text-decoration:none;transition:color 0.3s,transform 0.3s;background:none;border:none;cursor:pointer;padding:0;}
+.mobile-menu a:hover,.mobile-menu-btn:hover{color:var(--gold);transform:translateX(8px);}
+
+/* BUTTONS */
+.btn-primary{padding:0.9rem 2.2rem;background:var(--gold);color:var(--black);font-family:var(--sans);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;font-weight:600;transition:background 0.3s,transform 0.2s;border:none;cursor:pointer;display:inline-block;border-radius:100px;}
+.btn-primary:hover{background:#d4b07a;transform:translateY(-2px);}
+.btn-outline{padding:0.9rem 2.2rem;background:transparent;color:var(--white);font-family:var(--sans);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;border:1px solid var(--border-hover);transition:border-color 0.3s,transform 0.2s,color 0.3s;cursor:pointer;display:inline-block;border-radius:100px;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+
+/* SECTIONS */
+section{padding:clamp(4rem,10vw,7rem) clamp(1.5rem,6vw,5rem);}
+.section-eyebrow{font-size:0.62rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.section-title{font-family:var(--serif);font-size:clamp(2.5rem,6vw,5rem);font-weight:300;line-height:1.1;letter-spacing:0.02em;}
+.divider{width:40px;height:1px;background:var(--gold);margin:1rem 0;}
+
+/* HERO */
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;padding:calc(var(--nav-h) + 2rem) 1.5rem 4rem;}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(201,169,110,0.07) 0%,transparent 65%),radial-gradient(ellipse 60% 40% at 20% 80%,rgba(100,60,30,0.15) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 80% 20%,rgba(40,20,10,0.2) 0%,transparent 50%),var(--black);}
+.hero-grain{position:absolute;inset:0;z-index:1;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:150px 150px;}
+.hero-eyebrow{font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0;animation:fadeUp 1s 0.3s forwards;position:relative;z-index:2;}
+.hero-name{font-family:var(--display);font-size:clamp(5rem,18vw,14rem);font-weight:300;letter-spacing:0.06em;line-height:0.9;color:var(--white);opacity:0;animation:fadeUp 1.2s 0.5s forwards;position:relative;z-index:2;}
+.hero-tagline{font-family:var(--serif);font-size:clamp(1rem,2.5vw,1.5rem);font-style:italic;font-weight:300;color:var(--white-dim);margin-top:1.5rem;opacity:0;animation:fadeUp 1s 0.9s forwards;position:relative;z-index:2;}
+.hero-release{display:inline-flex;align-items:center;gap:0.75rem;border:1px solid var(--border);padding:0.6rem 1.4rem;border-radius:100px;margin-top:2rem;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--white-dim);opacity:0;animation:fadeUp 1s 1.1s forwards;position:relative;z-index:2;}
+.hero-release .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite;}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2.5rem;opacity:0;animation:fadeUp 1s 1.3s forwards;position:relative;z-index:2;}
+.hero-social{display:flex;gap:1.8rem;justify-content:center;align-items:center;margin-top:3rem;opacity:0;animation:fadeUp 1s 1.5s forwards;position:relative;z-index:2;}
+.hero-social a{color:var(--white-dim);text-decoration:none;transition:opacity 0.3s,transform 0.3s;display:flex;align-items:center;justify-content:center;opacity:0.6;}
+.hero-social a:hover{opacity:1;transform:translateY(-3px);}
+.hero-social a svg{display:block;}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;opacity:0;animation:fadeUp 1s 2s forwards;}
+.hero-scroll span{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--white-faint);}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollLine 2s ease-in-out infinite;}
+
+/* MUSIC */
+#music{background:var(--charcoal);padding:clamp(2.5rem,5vw,4rem) clamp(1.5rem,6vw,5rem);}
+.music-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;}
+.featured-release{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.5rem;}
+.featured-art{position:relative;overflow:hidden;background:linear-gradient(135deg,#1a0f0a 0%,#2d1a10 40%,#1a1208 70%,#0a0a0a 100%);display:flex;align-items:center;justify-content:center;min-height:340px;border:1px solid var(--border);border-radius:20px;}
+.featured-art .art-label{font-family:var(--serif);font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:rgba(201,169,110,0.15);letter-spacing:0.1em;user-select:none;}
+.featured-art .featured-tag{position:absolute;top:0.75rem;left:0.75rem;background:var(--gold);color:var(--black);font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;padding:4px 10px;font-weight:600;border-radius:100px;}
+.featured-art-overlay{position:absolute;bottom:0;left:0;right:0;padding:1.2rem 1.4rem;background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.4) 60%,transparent 100%);}
+.featured-info{padding:1.4rem 1.8rem;display:flex;flex-direction:column;justify-content:space-between;background:var(--dark);border:1px solid var(--border);border-radius:20px;}
+.featured-info .eyebrow{font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;}
+.featured-title{font-family:var(--serif);font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:300;line-height:1.1;}
+.featured-meta{font-size:0.68rem;color:var(--white-dim);margin-top:0.25rem;letter-spacing:0.05em;}
+.featured-desc{font-size:0.82rem;color:var(--white-dim);line-height:1.6;margin-top:0.75rem;font-family:var(--serif);font-style:italic;}
+.stream-links{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;}
+.stream-link{padding:0.35rem 0.85rem;border:1px solid var(--border);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:border-color 0.3s,color 0.3s;border-radius:100px;}
+.stream-link:hover{border-color:var(--gold);color:var(--gold);}
+.tracks-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0.75rem;}
+.track-card{position:relative;cursor:pointer;transition:transform 0.3s;border-radius:16px;overflow:hidden;background:var(--dark);}
+.track-card:hover{transform:translateY(-4px);}
+.track-art{aspect-ratio:4/3;background:var(--mid);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.track-art-bg{position:absolute;inset:0;}
+.track-play{width:36px;height:36px;border-radius:50%;background:rgba(201,169,110,0.9);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;z-index:1;}
+.track-play svg{fill:var(--black);margin-left:2px;}
+.track-card:hover .track-play{opacity:1;}
+.track-info{padding:0.5rem 0.65rem 0.65rem;}
+.track-title{font-weight:500;font-size:0.75rem;}
+.track-sub{font-size:0.62rem;color:var(--white-dim);margin-top:1px;}
+
+/* ABOUT */
+#about{background:var(--black);display:grid;grid-template-columns:1fr 1.4fr;gap:0;padding:clamp(1.5rem,3vw,2.5rem) clamp(1.5rem,6vw,5rem);align-items:center;}
+.about-image-side{position:relative;overflow:hidden;min-height:860px;max-height:940px;background:linear-gradient(160deg,#0f0a06 0%,#1c1108 35%,#0d0907 60%,#050404 100%);display:flex;align-items:flex-end;border-radius:24px;}
+.about-image-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.about-image-art .big-letter{font-family:var(--serif);font-size:22vw;font-weight:300;color:rgba(201,169,110,0.06);line-height:1;letter-spacing:-0.05em;user-select:none;}
+.about-stat-row{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);}
+.about-stat{padding:0.9rem 1.2rem;border-right:1px solid var(--border);}
+.about-stat:last-child{border-right:none;}
+.about-stat .num{font-family:var(--serif);font-size:2rem;font-weight:300;color:var(--gold);line-height:1;}
+.about-stat .label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--white-dim);margin-top:3px;}
+.about-text-side{padding:clamp(1rem,3vw,2rem) clamp(1.5rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center;background:var(--black);}
+.about-bio{font-family:var(--serif);font-size:clamp(0.85rem,1.4vw,1rem);line-height:1.65;font-weight:300;color:rgba(245,240,232,0.78);margin-bottom:0.75rem;}
+.about-highlights{list-style:none;margin-top:0.75rem;}
+.about-highlights li{display:flex;align-items:center;gap:0.75rem;padding:0.45rem 0.8rem;margin-bottom:0.35rem;background:var(--white-faint);border-radius:14px;font-size:0.75rem;color:var(--white-dim);letter-spacing:0.02em;}
+.about-highlights li::before{content:'';width:14px;height:1px;background:var(--gold);flex-shrink:0;}
+
+/* TOURS */
+#tours{background:var(--dark);}
+.tours-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem;max-width:900px;margin-left:auto;margin-right:auto;}
+.tour-list{max-width:900px;margin-left:auto;margin-right:auto;}
+.tour-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2rem;padding:1.25rem 1.5rem;margin-bottom:0.75rem;background:var(--white-faint);border-radius:20px;border:1px solid var(--border);transition:border-color 0.3s,background 0.3s;}
+.tour-item:hover{border-color:var(--gold-dim);background:rgba(201,169,110,0.04);}
+.tour-date{text-align:center;min-width:54px;}
+.tour-date .month{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);}
+.tour-date .day{font-family:var(--serif);font-size:2.2rem;font-weight:300;line-height:1;}
+.tour-info .city{font-size:1rem;font-weight:500;letter-spacing:0.03em;}
+.tour-info .venue{font-size:0.8rem;color:var(--white-dim);margin-top:2px;}
+
+/* MEDIA */
+/* MERCH SHOP */
+#media{background:var(--black);padding:clamp(2.5rem,5vw,4rem) clamp(1.5rem,6vw,5rem);}
+.shop-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;}
+.shop-filters{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.shop-filter{font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.35rem 0.9rem;border-radius:100px;border:1px solid var(--border);color:var(--white-dim);background:transparent;cursor:pointer;transition:all 0.25s;font-family:var(--sans);}
+.shop-filter.active,.shop-filter:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-faint);}
+.shop-count{font-size:0.68rem;color:var(--white-dim);letter-spacing:0.05em;white-space:nowrap;}
+.merch-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0.75rem;}
+.merch-card{background:var(--charcoal);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s;}
+.merch-card:hover{transform:translateY(-4px);border-color:var(--gold-dim);box-shadow:0 12px 32px rgba(0,0,0,0.4);}
+.merch-img{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.merch-img-shine{position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,169,110,0.06) 0%,transparent 60%);pointer-events:none;}
+.merch-label{font-family:var(--serif);font-size:2.2rem;font-weight:300;color:rgba(201,169,110,0.18);user-select:none;}
+.merch-badge{position:absolute;top:0.5rem;left:0.5rem;font-size:0.48rem;letter-spacing:0.18em;text-transform:uppercase;padding:3px 8px;font-weight:700;border-radius:100px;}
+.merch-badge-new{background:var(--gold);color:var(--black);}
+.merch-badge-ltd{background:rgba(201,169,110,0.15);color:var(--gold);border:1px solid var(--gold-dim);}
+.merch-badge-out{background:rgba(245,240,232,0.08);color:var(--white-dim);border:1px solid var(--border);}
+.merch-info{padding:0.65rem 0.7rem 0.75rem;}
+.merch-name{font-weight:500;font-size:0.75rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.merch-type{font-size:0.6rem;color:var(--white-dim);margin-top:2px;letter-spacing:0.02em;}
+.merch-footer{display:flex;align-items:center;justify-content:space-between;margin-top:0.6rem;}
+.merch-price{font-family:var(--serif);font-size:0.95rem;font-weight:300;color:var(--gold);}
+.merch-add{width:30px;height:30px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.25s,transform 0.2s;flex-shrink:0;}
+.merch-add:hover{background:#d4b07a;transform:scale(1.1);}
+.merch-add svg{stroke:var(--black);stroke-width:2.5;stroke-linecap:round;fill:none;}
+.merch-add-out{background:var(--white-faint);cursor:default;}
+.merch-add-out svg{stroke:var(--white-dim);stroke-width:2;}
+.shop-footer-bar{display:flex;align-items:center;justify-content:space-between;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);}
+.shop-footer-note{font-size:0.68rem;color:var(--white-dim);letter-spacing:0.03em;}
+.shop-footer-note a{color:var(--gold);text-decoration:none;}
+@media(max-width:900px){.merch-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:480px){.merch-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* VIDEO CAROUSEL */
+.vc-wrap{position:relative;padding:2rem 0 3rem;margin-top:1.5rem;overflow:hidden;}
+.vc-stage{display:flex;align-items:center;justify-content:center;perspective:1800px;min-height:600px;position:relative;}
+.vc-card{position:absolute;width:780px;border-radius:20px;overflow:hidden;background:var(--dark);border:1px solid var(--border);cursor:pointer;transition:transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94),opacity 0.55s,box-shadow 0.55s;}
+.vc-thumb{aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.vc-bg{position:absolute;inset:0;}
+.vc-play{width:56px;height:56px;border-radius:50%;background:rgba(201,169,110,0.9);display:flex;align-items:center;justify-content:center;z-index:2;transition:transform 0.3s,opacity 0.3s;}
+/* Hover overlay */
+.vc-hover-overlay{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:1.6rem 1.6rem 1.4rem;background:linear-gradient(to top,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.28) 50%,transparent 100%);opacity:0;transition:opacity 0.35s ease;}
+.vc-card:hover .vc-hover-overlay{opacity:1;}
+.vc-card:hover .vc-play{opacity:0;}
+.vc-hover-eyebrow{font-size:0.6rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;}
+.vc-hover-title{font-size:1.15rem;font-weight:600;color:var(--white);line-height:1.2;margin-bottom:0.4rem;}
+.vc-hover-desc{font-size:0.78rem;color:rgba(245,240,232,0.78);line-height:1.55;margin-bottom:0.7rem;}
+.vc-hover-meta{font-size:0.65rem;letter-spacing:0.12em;color:rgba(245,240,232,0.45);text-transform:uppercase;}
+.vc-meta{display:none;}
+.vc-arrow{position:absolute;top:45%;transform:translateY(-50%);z-index:20;width:48px;height:48px;border-radius:50%;background:var(--white-faint);border:1px solid var(--border-hover);color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.3s,border-color 0.3s,transform 0.2s;}
+.vc-arrow:hover{background:var(--gold);border-color:var(--gold);color:var(--black);transform:translateY(-50%) scale(1.08);}
+.vc-prev{left:1rem;}
+.vc-next{right:1rem;}
+.vc-fade-left,.vc-fade-right{position:absolute;top:0;bottom:0;width:28%;z-index:6;pointer-events:none;}
+.vc-fade-left{left:0;background:linear-gradient(to right,var(--charcoal) 0%,var(--charcoal) 20%,transparent 100%);}
+.vc-fade-right{right:0;background:linear-gradient(to left,var(--charcoal) 0%,var(--charcoal) 20%,transparent 100%);}
+.vc-card.vc-center{border-color:rgba(201,169,110,0.3);}
+.vc-card.vc-center .vc-play{background:rgba(201,169,110,1);}
+
+/* CONTACT */
+#contact{background:var(--black);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start;max-width:1000px;margin-left:auto;margin-right:auto;}
+.contact-aside .section-title{font-size:clamp(2rem,4.5vw,3.5rem);}
+.contact-aside .body-text{font-family:var(--serif);font-size:1.05rem;line-height:1.8;color:var(--white-dim);font-style:italic;margin-top:1.5rem;}
+.contact-info-items{margin-top:2.5rem;}
+.contact-info-item{padding:1rem 1.25rem;margin-bottom:0.75rem;background:var(--white-faint);border-radius:16px;border:1px solid var(--border);}
+.contact-info-item .ci-label{font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.contact-info-item .ci-val{font-size:0.9rem;color:var(--white);}
+.contact-info-item .ci-val a{color:var(--white);text-decoration:none;}
+.contact-info-item .ci-val a:hover{color:var(--gold);}
+.form-group{margin-bottom:1.25rem;}
+.form-label{display:block;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--white-dim);margin-bottom:0.5rem;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--white-faint);border:1px solid var(--border);color:var(--white);font-family:var(--sans);font-size:0.9rem;padding:0.85rem 1.1rem;outline:none;transition:border-color 0.3s,background 0.3s;appearance:none;-webkit-appearance:none;border-radius:14px;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);background:rgba(201,169,110,0.05);}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(245,240,232,0.2);}
+.form-select option{background:var(--charcoal);}
+.form-textarea{resize:vertical;min-height:130px;}
+.epk-link{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;margin-top:2rem;border:1px solid var(--gold-dim);padding:0.6rem 1.2rem;border-radius:100px;transition:border-color 0.3s,background 0.3s;}
+.epk-link:hover{border-color:var(--gold);background:var(--gold-faint);}
+
+/* CART OVERLAY */
+#cart-overlay{position:fixed;inset:0;z-index:300;background:var(--black);transform:translateX(100%);transition:transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);overflow-y:auto;}
+#cart-overlay.open{transform:translateX(0);}
+.cart-page{min-height:100vh;display:flex;flex-direction:column;}
+.cart-page-nav{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);height:var(--nav-h);border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);z-index:10;}
+.cart-page-logo{font-family:var(--serif);font-size:1.4rem;font-weight:300;letter-spacing:0.25em;color:var(--white);}
+.cart-close{background:none;border:1px solid var(--border);color:var(--white);width:38px;height:38px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color 0.3s,color 0.3s;}
+.cart-close:hover{border-color:var(--gold);color:var(--gold);}
+.cart-page-body{display:grid;grid-template-columns:1fr 380px;gap:3rem;padding:3rem clamp(1.5rem,5vw,4rem) 4rem;max-width:1100px;margin:0 auto;width:100%;}
+.cart-page-left{min-width:0;}
+.cart-page-right{}
+.cart-items{display:flex;flex-direction:column;}
+.cart-item{display:grid;grid-template-columns:72px 1fr auto;gap:1.25rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--border);}
+.cart-item:first-child{border-top:1px solid var(--border);}
+.cart-item-thumb{width:72px;height:72px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.6rem;font-weight:300;color:rgba(201,169,110,0.3);flex-shrink:0;}
+.cart-item-name{font-size:0.9rem;font-weight:500;}
+.cart-item-type{font-size:0.7rem;color:var(--white-dim);margin-top:3px;}
+.cart-item-qty{display:flex;align-items:center;gap:0.6rem;margin-top:0.6rem;}
+.qty-btn{width:24px;height:24px;border-radius:50%;background:var(--white-faint);border:1px solid var(--border);color:var(--white);font-size:0.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.qty-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--black);}
+.qty-num{font-size:0.85rem;min-width:18px;text-align:center;}
+.cart-item-price{font-family:var(--serif);font-size:1.05rem;font-weight:300;color:var(--gold);white-space:nowrap;}
+.cart-item-remove{background:none;border:none;cursor:pointer;color:var(--white-dim);font-size:1.2rem;padding:4px;transition:color 0.2s;line-height:1;}
+.cart-item-remove:hover{color:var(--white);}
+.cart-summary{background:var(--charcoal);border:1px solid var(--border);border-radius:20px;padding:1.75rem;position:sticky;top:calc(var(--nav-h) + 1.5rem);}
+.coupon-wrap{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.coupon-row{display:flex;gap:0.5rem;}
+.summary-lines{display:flex;flex-direction:column;gap:0.65rem;}
+.summary-line{display:flex;justify-content:space-between;font-size:0.82rem;color:var(--white-dim);}
+.summary-total{font-size:1rem;color:var(--white);font-weight:500;padding-top:0.75rem;margin-top:0.5rem;border-top:1px solid var(--border);}
+@media(max-width:760px){.cart-page-body{grid-template-columns:1fr;}.cart-page-right{order:-1;}}
+
+/* MOBILE THEME TOGGLE */
+#mobile-theme-toggle{display:none;position:fixed;bottom:1.5rem;left:1.5rem;z-index:199;width:44px;height:44px;border-radius:50%;background:var(--charcoal);border:1px solid var(--border-hover);cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.3);transition:background 0.3s,border-color 0.3s;padding:0;}
+#mobile-theme-toggle:hover{border-color:var(--gold);}
+
+/* LIGHT MODE */
+body.light-mode{
+  --black:#f8f4ee;--charcoal:#ede8e0;--dark:#e4ddd3;--mid:#d5cdc1;
+  --border:rgba(0,0,0,0.1);--border-hover:rgba(0,0,0,0.22);
+  --white:#1a1208;--white-dim:rgba(26,18,8,0.55);--white-faint:rgba(26,18,8,0.07);
+  --gold:#a07840;--gold-dim:rgba(160,120,64,0.3);--gold-faint:rgba(160,120,64,0.08);
+}
+body.light-mode nav.scrolled{background:rgba(248,244,238,0.94);}
+body.light-mode .mobile-menu{background:rgba(248,244,238,0.98);}
+body.light-mode .hero-bg{background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(160,120,64,0.1) 0%,transparent 65%),radial-gradient(ellipse 60% 40% at 20% 80%,rgba(180,150,100,0.12) 0%,transparent 60%),var(--black);}
+body.light-mode .c1{background:linear-gradient(135deg,#d5c8b8,#c4b49e,#e0d5c5);}
+body.light-mode .c2{background:linear-gradient(135deg,#c8d5cc,#b4c4ba,#d5e0d8);}
+body.light-mode .c3{background:linear-gradient(135deg,#d5c4b0,#c4ad96,#e0d4c0);}
+body.light-mode .c4{background:linear-gradient(135deg,#c8ccda,#b4bac8,#d5d8e8);}
+body.light-mode .c5{background:linear-gradient(135deg,#d0c5b8,#bfb0a0,#ddd4c8);}
+body.light-mode .vc-fade-left{background:linear-gradient(to right,var(--charcoal) 0%,var(--charcoal) 20%,transparent 100%);}
+body.light-mode .vc-fade-right{background:linear-gradient(to left,var(--charcoal) 0%,var(--charcoal) 20%,transparent 100%);}
+body.light-mode #cart-overlay{background:var(--black);}
+body.light-mode .hero-grain{opacity:0.02;}
+body.light-mode .about-image-side{background:linear-gradient(160deg,#e8ddd0 0%,#d4c5b0 35%,#e0d5c5 60%,#f0ebe0 100%);}
+
+#newsletter{background:var(--charcoal);text-align:center;padding:clamp(4rem,8vw,6rem) clamp(1.5rem,6vw,5rem);}
+.nl-badge{display:inline-block;font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);padding:4px 14px;margin-bottom:1.5rem;}
+.nl-title{font-family:var(--serif);font-size:clamp(2rem,5vw,3.5rem);font-weight:300;line-height:1.1;max-width:600px;margin:0 auto;}
+.nl-sub{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--white-dim);margin-top:1rem;margin-bottom:2.5rem;}
+.nl-form{display:flex;max-width:460px;margin:0 auto;background:var(--white-faint);border:1px solid var(--border);border-radius:100px;overflow:hidden;padding:4px;}
+.nl-form input{flex:1;background:transparent;border:none;color:var(--white);font-family:var(--sans);font-size:0.85rem;padding:0.7rem 1.1rem;outline:none;}
+.nl-form input::placeholder{color:rgba(245,240,232,0.2);}
+.nl-form button{background:var(--gold);color:var(--black);border:none;padding:0.7rem 1.5rem;font-family:var(--sans);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:600;cursor:pointer;white-space:nowrap;transition:background 0.3s;border-radius:100px;}
+.nl-form button:hover{background:#d4b07a;}
+.nl-perks{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:1.5rem;}
+.nl-perk{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--white-dim);display:flex;align-items:center;gap:6px;}
+.nl-perk::before{content:'';width:16px;height:1px;background:var(--gold-dim);}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid var(--border);padding:3rem clamp(1.5rem,6vw,5rem);}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;}
+.footer-logo{font-family:var(--serif);font-size:1.4rem;font-weight:300;letter-spacing:0.2em;color:var(--white-dim);}
+.footer-nav{display:flex;gap:2rem;list-style:none;flex-wrap:wrap;}
+.footer-nav a,.footer-nav-btn{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:color 0.3s;background:none;border:none;cursor:pointer;font-family:var(--sans);padding:0;}
+.footer-nav a:hover,.footer-nav-btn:hover{color:var(--gold);}
+.footer-copy{font-size:0.65rem;color:rgba(245,240,232,0.25);letter-spacing:0.05em;}
+.footer-social{display:flex;gap:1.5rem;}
+.footer-social a{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:color 0.3s;}
+.footer-social a:hover{color:var(--gold);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+@keyframes scrollLine{0%{opacity:0;transform:scaleY(0);transform-origin:top;}50%{opacity:1;transform:scaleY(1);transform-origin:top;}100%{opacity:0;transform:scaleY(1) translateY(100%);}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s,transform 0.8s;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* COLORS */
+.c1{background:linear-gradient(135deg,#120a18,#2a1040,#0a0a0a);}
+.c2{background:linear-gradient(135deg,#0d1a15,#0f3020,#050a06);}
+.c3{background:linear-gradient(135deg,#1a0f08,#3a1e10,#0a0608);}
+.c4{background:linear-gradient(135deg,#0a0f1a,#101830,#050506);}
+.c5{background:linear-gradient(135deg,#18100a,#2e180c,#060404);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .featured-release{grid-template-columns:1fr;max-height:none;}
+  .featured-art{min-height:160px;}
+  .tracks-grid{grid-template-columns:repeat(3,1fr);}
+  #about{grid-template-columns:1fr;padding:clamp(2rem,5vw,3rem) clamp(1.5rem,6vw,5rem);}
+  .about-image-side{min-height:280px;max-height:320px;border-radius:20px;}
+  .contact-wrap{grid-template-columns:1fr;gap:3rem;}
+  .media-grid{grid-template-columns:repeat(2,1fr);}
+  .media-item:first-child{grid-column:span 2;}
+}
+@media(max-width:680px){
+  .nav-links{display:none;}
+  .nav-hamburger{display:flex;}
+  .hero-name{font-size:clamp(4rem,22vw,7rem);}
+  .tour-item{grid-template-columns:auto 1fr;gap:1rem;}
+  .tour-actions{grid-column:1/-1;justify-self:start;}
+  .media-grid{grid-template-columns:1fr;}
+  .media-item:first-child{grid-column:span 1;}
+  .media-item:first-child .media-placeholder{aspect-ratio:1;}
+  .tracks-grid{grid-template-columns:repeat(3,1fr);gap:0.5rem;}
+  .nl-form button{border-radius:14px;padding:0.85rem;}
+  .footer-inner{flex-direction:column;align-items:flex-start;}
+  #scroll-dots{display:none;}
+  .vc-card{width:320px;}
+  .vc-stage{min-height:280px;}
+  .vc-fade-left,.vc-fade-right{width:22%;}
+  #mobile-theme-toggle{display:flex;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <button onclick="goTo(0)" class="nav-logo" style="background:none;border:none;cursor:pointer;font-family:var(--serif);font-size:1.6rem;font-weight:300;letter-spacing:0.25em;color:var(--white);text-decoration:none;transition:color 0.3s;padding:0;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--white)'">ESEOHE</button>
+  <ul class="nav-links">
+    <li><button onclick="goTo(SECTIONS.indexOf('music'))" class="nav-link-btn">Music</button></li>
+    <li><button onclick="goTo(SECTIONS.indexOf('about'))" class="nav-link-btn">About</button></li>
+    <li><button onclick="goTo(SECTIONS.indexOf('tours'))" class="nav-link-btn">Tours</button></li>
+    <li><button onclick="goTo(SECTIONS.indexOf('media'))" class="nav-link-btn">Merch</button></li>
+    <li><button onclick="goTo(SECTIONS.indexOf('contact'))" class="nav-link-btn nav-contact-btn">Contact</button></li>
+    <li>
+      <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode" title="Switch theme" style="width:36px;height:36px;border-radius:50%;background:var(--white-faint);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.3s,border-color 0.3s;padding:0;">
+        <!-- Sun icon (shown in dark mode) -->
+        <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
+        </svg>
+        <!-- Moon icon (shown in light mode) -->
+        <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" style="display:none;">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+      </button>
+    </li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button onclick="goTo(0);closeMobileMenu()" class="mobile-menu-btn">Home</button>
+  <button onclick="goTo(SECTIONS.indexOf('music'));closeMobileMenu()" class="mobile-menu-btn">Music</button>
+  <button onclick="goTo(SECTIONS.indexOf('about'));closeMobileMenu()" class="mobile-menu-btn">About</button>
+  <button onclick="goTo(SECTIONS.indexOf('tours'));closeMobileMenu()" class="mobile-menu-btn">Tours</button>
+  <button onclick="goTo(SECTIONS.indexOf('media'));closeMobileMenu()" class="mobile-menu-btn">Merch</button>
+  <button onclick="goTo(SECTIONS.indexOf('contact'));closeMobileMenu()" class="mobile-menu-btn">Contact</button>
+</div>
+
+<!-- MOBILE THEME TOGGLE -->
+<button id="mobile-theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+  <svg id="m-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
+  </svg>
+  <svg id="m-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" style="display:none;">
+    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+  </svg>
+</button>
+
+<!-- SCROLL DOTS -->
+<div id="scroll-dots"></div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <p class="hero-eyebrow">R&amp;B &amp; Soul — New Music Available</p>
+  <h1 class="hero-name">ESEOHE</h1>
+  <p class="hero-tagline">Where soul speaks before words do</p>
+  <div class="hero-release">
+    <span class="dot"></span>
+    New Release — "Tap Out" — Out Now
+  </div>
+  <div class="hero-ctas">
+    <button onclick="goTo(SECTIONS.indexOf('music'))" class="btn-primary">Listen Now</button>
+    <a href="#contact" class="btn-outline">Book Me</a>
+    <a href="#contact" class="btn-outline">Contact</a>
+  </div>
+  <div class="hero-social">
+    <a href="#" aria-label="Instagram">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="var(--gold)" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" stroke="var(--gold)" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="var(--gold)"/></svg>
+    </a>
+    <a href="#" aria-label="TikTok">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#" aria-label="Spotify">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="var(--gold)" stroke-width="1.5"/><path d="M7.5 14.5c2.5-1 5.5-1 8 0" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/><path d="M6.5 11.5c3-1.2 7-1.2 10 0" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/><path d="M8 8.5c2.5-.8 5.5-.8 8 0" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </a>
+    <a href="#" aria-label="YouTube">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" stroke="var(--gold)" stroke-width="1.5"/><path d="M10 9.5l5 2.5-5 2.5V9.5z" fill="var(--gold)"/></svg>
+    </a>
+    <a href="#" aria-label="Apple Music">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="var(--gold)" stroke-width="1.5"/><circle cx="9" cy="15" r="2.5" stroke="var(--gold)" stroke-width="1.5"/><circle cx="15.5" cy="14" r="2.5" stroke="var(--gold)" stroke-width="1.5"/><path d="M11.5 15V8l6.5-1.5v2L11.5 10" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music">
+  <div class="music-header reveal">
+    <div>
+      <p class="section-eyebrow">Discography</p>
+      <h2 class="section-title">Latest Releases</h2>
+    </div>
+    <button onclick="openStreamOverlay()" class="btn-outline">View All</button>
+  </div>
+  <div class="featured-release reveal">
+    <div class="featured-art">
+      <span class="art-label">E</span>
+      <span class="featured-tag">New Release</span>
+      <div class="featured-art-overlay">
+        <p class="eyebrow" style="font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;">Featured Track · 2026</p>
+        <h3 class="featured-title" style="font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:300;line-height:1.1;">Song</h3>
+        <p style="font-size:0.68rem;color:var(--white-dim);margin-top:0.25rem;letter-spacing:0.05em;">Single · R&amp;B / Soul</p>
+        <div class="stream-links" style="margin-top:0.75rem;">
+          <a href="#" class="stream-link">Spotify</a>
+          <a href="#" class="stream-link">Apple Music</a>
+          <a href="#" class="stream-link">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="featured-info">
+      <div>
+        <p class="eyebrow">Featured Track · 2026</p>
+        <h3 class="featured-title">Song</h3>
+        <p class="featured-meta">Single · R&amp;B / Soul</p>
+        <p class="featured-desc">A confessional journey through stillness and sound — where golden-hour melodies meet the weight of words left unspoken.</p>
+      </div>
+    </div>
+  </div>
+  <div class="tracks-grid reveal">
+    <div class="track-card"><div class="track-art"><div class="track-art-bg c1"></div><div class="track-play"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><div class="track-info"><p class="track-title">Song</p><p class="track-sub">EP · 2026</p></div></div>
+    <div class="track-card"><div class="track-art"><div class="track-art-bg c2"></div><div class="track-play"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><div class="track-info"><p class="track-title">Song</p><p class="track-sub">Single · 2026</p></div></div>
+    <div class="track-card"><div class="track-art"><div class="track-art-bg c3"></div><div class="track-play"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><div class="track-info"><p class="track-title">Song</p><p class="track-sub">Album · 2026</p></div></div>
+    <div class="track-card"><div class="track-art"><div class="track-art-bg c4"></div><div class="track-play"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><div class="track-info"><p class="track-title">Song</p><p class="track-sub">Single · 2026</p></div></div>
+    <div class="track-card"><div class="track-art"><div class="track-art-bg c5"></div><div class="track-play"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><div class="track-info"><p class="track-title">Song</p><p class="track-sub">EP · 2026</p></div></div>
+    <div class="track-card"><div class="track-art"><div class="track-art-bg c1"></div><div class="track-play"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><div class="track-info"><p class="track-title">Song</p><p class="track-sub">Single · 2026</p></div></div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos" style="background:var(--charcoal);padding:clamp(2.5rem,5vw,4rem) clamp(1.5rem,6vw,5rem);">
+  <div class="reveal">
+    <p class="section-eyebrow">Videos</p>
+    <h2 class="section-title">Music Videos</h2>
+  </div>
+  <div class="vc-wrap">
+    <button class="vc-arrow vc-prev" onclick="vcMove(-1)" aria-label="Previous">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="vc-arrow vc-next" onclick="vcMove(1)" aria-label="Next">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="vc-fade-left"></div>
+    <div class="vc-fade-right"></div>
+    <div class="vc-stage" id="vc-stage">
+      <div class="vc-card" data-color="c1">
+        <div class="vc-thumb"><div class="vc-bg c1"></div><div class="vc-play"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="var(--black)"/></svg></div>
+          <div class="vc-hover-overlay"><p class="vc-hover-eyebrow">Official Video · 2026</p><p class="vc-hover-title">Tap Out</p><p class="vc-hover-desc">The visual companion to the lead single — a cinematic dive into tension, release, and the moments we can't take back.</p><p class="vc-hover-meta">Director's Cut &nbsp;·&nbsp; 4:32</p></div>
+        </div><div class="vc-meta"></div>
+      </div>
+      <div class="vc-card" data-color="c3">
+        <div class="vc-thumb"><div class="vc-bg c3"></div><div class="vc-play"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="var(--black)"/></svg></div>
+          <div class="vc-hover-overlay"><p class="vc-hover-eyebrow">Live Session · 2026</p><p class="vc-hover-title">Song</p><p class="vc-hover-desc">Stripped back and raw — performed live in one take with a full band. The room breathes with every note.</p><p class="vc-hover-meta">Live Performance &nbsp;·&nbsp; 5:14</p></div>
+        </div><div class="vc-meta"></div>
+      </div>
+      <div class="vc-card" data-color="c4">
+        <div class="vc-thumb"><div class="vc-bg c4"></div><div class="vc-play"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="var(--black)"/></svg></div>
+          <div class="vc-hover-overlay"><p class="vc-hover-eyebrow">Official Video · 2026</p><p class="vc-hover-title">Song</p><p class="vc-hover-desc">A story told in light and shadow — directed by Eseohe and shot across three cities in one week.</p><p class="vc-hover-meta">Official Video &nbsp;·&nbsp; 3:58</p></div>
+        </div><div class="vc-meta"></div>
+      </div>
+      <div class="vc-card" data-color="c2">
+        <div class="vc-thumb"><div class="vc-bg c2"></div><div class="vc-play"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="var(--black)"/></svg></div>
+          <div class="vc-hover-overlay"><p class="vc-hover-eyebrow">Behind the Scenes · 2026</p><p class="vc-hover-title">Song</p><p class="vc-hover-desc">From the first vocal booth session to the final edit — an exclusive look at how the project came to life.</p><p class="vc-hover-meta">BTS Exclusive &nbsp;·&nbsp; 8:47</p></div>
+        </div><div class="vc-meta"></div>
+      </div>
+      <div class="vc-card" data-color="c5">
+        <div class="vc-thumb"><div class="vc-bg c5"></div><div class="vc-play"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="var(--black)"/></svg></div>
+          <div class="vc-hover-overlay"><p class="vc-hover-eyebrow">Studio Session · 2026</p><p class="vc-hover-title">Song</p><p class="vc-hover-desc">Just Eseohe, a guitar, and an open mic. The acoustic version that started it all — recorded in a single afternoon.</p><p class="vc-hover-meta">Acoustic Version &nbsp;·&nbsp; 3:22</p></div>
+        </div><div class="vc-meta"></div>
+      </div>
+      <div class="vc-card" data-color="c1">
+        <div class="vc-thumb"><div class="vc-bg c1"></div><div class="vc-play"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="var(--black)"/></svg></div>
+          <div class="vc-hover-overlay"><p class="vc-hover-eyebrow">Vlog Series · 2026</p><p class="vc-hover-title">Song</p><p class="vc-hover-desc">Six cities, fifteen shows, one camera. A personal travel diary from the road capturing the moments between the music.</p><p class="vc-hover-meta">Tour Diary &nbsp;·&nbsp; 12:05</p></div>
+        </div><div class="vc-meta"></div>
+      </div>
+      <div class="vc-card" data-color="c3">
+        <div class="vc-thumb"><div class="vc-bg c3"></div><div class="vc-play"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="var(--black)"/></svg></div>
+          <div class="vc-hover-overlay"><p class="vc-hover-eyebrow">Visualizer · 2026</p><p class="vc-hover-title">Song</p><p class="vc-hover-desc">Every word, every breath — a motion-designed journey through the song's most intimate verses.</p><p class="vc-hover-meta">Lyric Video &nbsp;·&nbsp; 4:01</p></div>
+        </div><div class="vc-meta"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image-side reveal">
+    <div class="about-image-art"><span class="big-letter">E</span></div>
+    <div class="about-stat-row">
+      <div class="about-stat"><p class="num">4+</p><p class="label">Years Active</p></div>
+      <div class="about-stat"><p class="num">12+</p><p class="label">Releases</p></div>
+    </div>
+  </div>
+  <div class="about-text-side reveal">
+    <p class="section-eyebrow">About the Artist</p>
+    <h2 class="section-title">Rooted in<br>soul. Honest<br>in sound.</h2>
+    <div class="divider"></div>
+    <p class="about-bio">Eseohe is an R&amp;B and Soul artist whose music lives in the quiet spaces between longing and clarity. With a voice built on raw vulnerability and a sound that marries lush instrumentation with stripped-back honesty, she creates soundscapes that feel both intimate and cinematic.</p>
+    <p class="about-bio">Her debut album <em>Altar</em> announced an artist unafraid of depth. Each subsequent release has pushed further — into genre fusion, introspective lyricism, and sonic storytelling that defies easy categorisation.</p>
+    <ul class="about-highlights">
+      <li>Debut album "Altar" — critically acclaimed, 2023</li>
+      <li>Featured on major editorial playlists across DSPs</li>
+      <li>Performed at international soul and R&amp;B festivals</li>
+      <li>Collaborated with Grammy-nominated producers</li>
+      <li>Press features: Ones To Watch, Earmilk, Pigeons &amp; Planes</li>
+    </ul>
+    <div style="margin-top:2.5rem"><button onclick="goTo(SECTIONS.indexOf('contact'))" class="btn-primary">Book Eseohe</button></div>
+  </div>
+</section>
+
+<!-- TOURS -->
+<section id="tours">
+  <div class="tours-header reveal">
+    <div>
+      <p class="section-eyebrow">Live</p>
+      <h2 class="section-title">Upcoming Shows</h2>
+    </div>
+    <a href="#" class="btn-outline">All Dates</a>
+  </div>
+  <div class="tour-list reveal">
+    <div class="tour-item"><div class="tour-date"><p class="month">Apr</p><p class="day">12</p></div><div class="tour-info"><p class="city">Los Angeles, CA</p><p class="venue">The Fonda Theatre</p></div><div class="tour-actions"><a href="#" class="btn-primary">Buy Tickets</a></div></div>
+    <div class="tour-item"><div class="tour-date"><p class="month">Apr</p><p class="day">18</p></div><div class="tour-info"><p class="city">New York, NY</p><p class="venue">Brooklyn Steel</p></div><div class="tour-actions"><a href="#" class="btn-primary">Buy Tickets</a></div></div>
+    <div class="tour-item"><div class="tour-date"><p class="month">May</p><p class="day">03</p></div><div class="tour-info"><p class="city">London, UK</p><p class="venue">Jazz Café</p></div><div class="tour-actions"><a href="#" class="btn-primary">Buy Tickets</a></div></div>
+    <div class="tour-item"><div class="tour-date"><p class="month">May</p><p class="day">17</p></div><div class="tour-info"><p class="city">Lagos, Nigeria</p><p class="venue">Terra Kulture Arena</p></div><div class="tour-actions"><a href="#" class="btn-primary">Buy Tickets</a></div></div>
+    <div class="tour-item"><div class="tour-date"><p class="month">Jun</p><p class="day">08</p></div><div class="tour-info"><p class="city">Atlanta, GA</p><p class="venue">Center Stage</p></div><div class="tour-actions"><a href="#" class="btn-primary">Buy Tickets</a></div></div>
+    <div class="tour-item"><div class="tour-date"><p class="month">Jun</p><p class="day">22</p></div><div class="tour-info"><p class="city">Toronto, ON</p><p class="venue">Phoenix Concert Theatre</p></div><div class="tour-actions"><a href="#" class="btn-primary">Buy Tickets</a></div></div>
+  </div>
+  <div style="margin-top:2.5rem;max-width:900px;margin-left:auto;margin-right:auto;" class="reveal">
+    <p style="font-size:0.8rem;color:var(--white-dim);letter-spacing:0.05em;">For private events and festival bookings — <a href="#contact" style="color:var(--gold);text-decoration:none;">contact management</a>.</p>
+  </div>
+</section>
+
+<!-- MERCH -->
+<section id="media">
+  <div class="shop-header reveal">
+    <div>
+      <p class="section-eyebrow">Official Store</p>
+      <h2 class="section-title">Merch</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.75rem;">
+      <div style="display:flex;align-items:center;gap:1.25rem;">
+        <p class="shop-count">6 items</p>
+        <button id="cart-btn" onclick="toggleCart()" style="position:relative;background:none;border:none;cursor:pointer;color:var(--white);padding:6px;display:flex;align-items:center;justify-content:center;transition:color 0.3s;" title="Shopping cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span id="cart-count" style="position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:var(--gold);color:var(--black);font-size:0.5rem;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;">0</span>
+        </button>
+      </div>
+      <p class="shop-count">6 items</p>
+      <div class="shop-filters">
+        <button class="shop-filter active">All</button>
+        <button class="shop-filter">Apparel</button>
+        <button class="shop-filter">Music</button>
+        <button class="shop-filter">Accessories</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="merch-grid reveal">
+
+    <div class="merch-card">
+      <div class="merch-img c3">
+        <div class="merch-img-shine"></div>
+        <span class="merch-label">E</span>
+        <span class="merch-badge merch-badge-new">New</span>
+      </div>
+      <div class="merch-info">
+        <p class="merch-name">Classic Tee</p>
+        <p class="merch-type">Unisex · XS–XXL</p>
+        <div class="merch-footer">
+          <span class="merch-price">$35</span>
+          <button class="merch-add" title="Add to cart"><svg width="12" height="12" viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="12" x2="20" y2="12"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="merch-card">
+      <div class="merch-img c1">
+        <div class="merch-img-shine"></div>
+        <span class="merch-label">E</span>
+      </div>
+      <div class="merch-info">
+        <p class="merch-name">Tour Hoodie 2026</p>
+        <p class="merch-type">Heavyweight · S–XL</p>
+        <div class="merch-footer">
+          <span class="merch-price">$65</span>
+          <button class="merch-add" title="Add to cart"><svg width="12" height="12" viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="12" x2="20" y2="12"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="merch-card">
+      <div class="merch-img c5">
+        <div class="merch-img-shine"></div>
+        <span class="merch-label">E</span>
+        <span class="merch-badge merch-badge-ltd">Limited</span>
+      </div>
+      <div class="merch-info">
+        <p class="merch-name">Altar Vinyl LP</p>
+        <p class="merch-type">180g · Signed</p>
+        <div class="merch-footer">
+          <span class="merch-price">$28</span>
+          <button class="merch-add" title="Add to cart"><svg width="12" height="12" viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="12" x2="20" y2="12"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="merch-card">
+      <div class="merch-img c4">
+        <div class="merch-img-shine"></div>
+        <span class="merch-label">E</span>
+      </div>
+      <div class="merch-info">
+        <p class="merch-name">Gold Logo Cap</p>
+        <p class="merch-type">One Size · Adjustable</p>
+        <div class="merch-footer">
+          <span class="merch-price">$22</span>
+          <button class="merch-add" title="Add to cart"><svg width="12" height="12" viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="12" x2="20" y2="12"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="merch-card">
+      <div class="merch-img c2">
+        <div class="merch-img-shine"></div>
+        <span class="merch-label">E</span>
+        <span class="merch-badge merch-badge-out">Sold Out</span>
+      </div>
+      <div class="merch-info">
+        <p class="merch-name">Tap Out Poster</p>
+        <p class="merch-type">A2 · Gloss Print</p>
+        <div class="merch-footer">
+          <span class="merch-price">$18</span>
+          <button class="merch-add merch-add-out" title="Sold out" disabled><svg width="12" height="12" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="merch-card">
+      <div class="merch-img c1">
+        <div class="merch-img-shine"></div>
+        <span class="merch-label">E</span>
+        <span class="merch-badge merch-badge-new">New</span>
+      </div>
+      <div class="merch-info">
+        <p class="merch-name">Canvas Tote</p>
+        <p class="merch-type">Natural Canvas</p>
+        <div class="merch-footer">
+          <span class="merch-price">$20</span>
+          <button class="merch-add" title="Add to cart"><svg width="12" height="12" viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="12" x2="20" y2="12"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="shop-footer-bar reveal">
+    <p class="shop-footer-note">Free shipping on orders over $75 &nbsp;·&nbsp; <a href="#">View full store</a></p>
+    <a href="#" class="btn-outline" style="padding:0.6rem 1.4rem;font-size:0.65rem;">View All Products</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-aside reveal">
+      <p class="section-eyebrow">Get in Touch</p>
+      <h2 class="section-title">Let's make something real.</h2>
+      <p class="body-text">For bookings, collaborations, press inquiries, and business — reach out below or contact management directly.</p>
+      <div class="contact-info-items">
+        <div class="contact-info-item"><p class="ci-label">Booking &amp; Management</p><p class="ci-val"><a href="/cdn-cgi/l/email-protection#0b6964646062656c4b6e786e64636e25686466"><span class="__cf_email__" data-cfemail="791b16161210171e391c0a1c16111c571a1614">[email&#160;protected]</span></a></p></div>
+        <div class="contact-info-item"><p class="ci-label">Press &amp; Media</p><p class="ci-val"><a href="/cdn-cgi/l/email-protection#cfbfbdaabcbc8faabcaaa0a7aae1aca0a2"><span class="__cf_email__" data-cfemail="205052455353604553454f48450e434f4d">[email&#160;protected]</span></a></p></div>
+        <div class="contact-info-item"><p class="ci-label">General</p><p class="ci-val"><a href="/cdn-cgi/l/email-protection#c8a0ada4a4a788adbbada7a0ade6aba7a5"><span class="__cf_email__" data-cfemail="a9c1ccc5c5c6e9ccdaccc6c1cc87cac6c4">[email&#160;protected]</span></a></p></div>
+      </div>
+      <a href="#" class="epk-link">&#8595; Download Press Kit (EPK)</a>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <form onsubmit="handleForm(event)">
+        <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-input" placeholder="Full name" required></div>
+        <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="your@email.com" required></div>
+        <div class="form-group"><label class="form-label">Inquiry Type</label>
+          <select class="form-select"><option value="">Select type</option><option>Booking — Concerts &amp; Events</option><option>Business &amp; Brand Partnership</option><option>Press &amp; Media</option><option>Collaboration</option><option>General Inquiry</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Tell me about your project, date, venue, or idea..."></textarea></div>
+        <button type="submit" class="btn-primary" style="width:100%">Send Message</button>
+        <p id="form-msg" style="margin-top:1rem;font-size:0.8rem;color:var(--gold);display:none;letter-spacing:0.05em;">Message sent — thank you. We'll be in touch soon.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="reveal">
+    <div class="nl-badge">For the community</div>
+    <h2 class="nl-title">Get exclusive drops before anyone else.</h2>
+    <p class="nl-sub">Early access, unreleased tracks, tour presale, and more.</p>
+    <form class="nl-form" onsubmit="handleNewsletterForm(event)">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit">Join</button>
+    </form>
+    <p id="nl-msg" style="margin-top:1rem;font-size:0.8rem;color:var(--gold);display:none;letter-spacing:0.05em;">You're in. Welcome to the inner circle.</p>
+    <div class="nl-perks">
+      <span class="nl-perk">Early Access</span>
+      <span class="nl-perk">Exclusive Content</span>
+      <span class="nl-perk">Tour Presale</span>
+      <span class="nl-perk">Free Download</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">ESEOHE</span>
+    <ul class="footer-nav">
+      <li><button onclick="goTo(SECTIONS.indexOf('music'))" class="footer-nav-btn">Music</button></li>
+      <li><button onclick="goTo(SECTIONS.indexOf('about'))" class="footer-nav-btn">About</button></li>
+      <li><button onclick="goTo(SECTIONS.indexOf('tours'))" class="footer-nav-btn">Tours</button></li>
+      <li><button onclick="goTo(SECTIONS.indexOf('contact'))" class="footer-nav-btn">Contact</button></li>
+    </ul>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Spotify</a>
+      <a href="#">YouTube</a>
+    </div>
+    <p class="footer-copy">&copy; 2025 Eseohe. All rights reserved.</p>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ═══════════════════════════════════
+   LOCK-SCROLL
+═══════════════════════════════════ */
+var SECTIONS = ['home','music','videos','about','tours','media','contact','newsletter'];
+var COOLDOWN = 500;
+var currentIndex = 0;
+var isScrolling = false;
+
+var dotBar = document.getElementById('scroll-dots');
+SECTIONS.forEach(function(id, i) {
+  var btn = document.createElement('button');
+  btn.setAttribute('aria-label', 'Go to ' + id);
+  btn.addEventListener('click', function() { goTo(i); });
+  dotBar.appendChild(btn);
+});
+
+function setDots(idx) {
+  dotBar.querySelectorAll('button').forEach(function(b, i) { b.classList.toggle('active', i === idx); });
+}
+
+function goTo(idx) {
+  if (idx < 0 || idx >= SECTIONS.length) return;
+  currentIndex = idx;
+  var el = document.getElementById(SECTIONS[idx]);
+  if (!el) return;
+  var navH = document.getElementById('main-nav').offsetHeight;
+  var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 24;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  setDots(idx);
+  document.getElementById('main-nav').classList.toggle('scrolled', idx > 0);
+  el.querySelectorAll('.reveal').forEach(function(r) {
+    setTimeout(function() { r.classList.add('visible'); }, 150);
+  });
+}
+
+window.addEventListener('wheel', function(e) {
+  e.preventDefault();
+  if (isScrolling) return;
+  isScrolling = true;
+  goTo(currentIndex + (e.deltaY > 0 ? 1 : -1));
+  setTimeout(function() { isScrolling = false; }, COOLDOWN);
+}, { passive: false });
+
+var touchY = 0;
+window.addEventListener('touchstart', function(e) { touchY = e.touches[0].clientY; }, { passive: true });
+window.addEventListener('touchend', function(e) {
+  if (isScrolling) return;
+  var dy = touchY - e.changedTouches[0].clientY;
+  if (Math.abs(dy) < 35) return;
+  isScrolling = true;
+  goTo(currentIndex + (dy > 0 ? 1 : -1));
+  setTimeout(function() { isScrolling = false; }, COOLDOWN);
+}, { passive: true });
+
+window.addEventListener('keydown', function(e) {
+  if (isScrolling) return;
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); isScrolling = true; goTo(currentIndex + 1); setTimeout(function() { isScrolling = false; }, COOLDOWN); }
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); isScrolling = true; goTo(currentIndex - 1); setTimeout(function() { isScrolling = false; }, COOLDOWN); }
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var id = this.getAttribute('href').replace('#','');
+    var idx = SECTIONS.indexOf(id);
+    if (idx !== -1) {
+      e.preventDefault();
+      var mm = document.getElementById('mobile-menu');
+      if (mm.classList.contains('open')) mm.classList.remove('open');
+      isScrolling = true;
+      goTo(idx);
+      setTimeout(function() { isScrolling = false; }, COOLDOWN);
+    }
+  });
+});
+
+setDots(0);
+
+/* ═══════════════════════════════════
+   HAMBURGER
+═══════════════════════════════════ */
+document.getElementById('hamburger').addEventListener('click', function() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+function closeMobileMenu() { document.getElementById('mobile-menu').classList.remove('open'); }
+
+/* ═══════════════════════════════════
+   REVEAL
+═══════════════════════════════════ */
+var ro = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      setTimeout(function() { entry.target.classList.add('visible'); }, 80);
+      ro.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.05 });
+document.querySelectorAll('.reveal').forEach(function(el) { ro.observe(el); });
+document.querySelectorAll('#home .reveal').forEach(function(el) { el.classList.add('visible'); });
+
+/* ═══════════════════════════════════
+   3D VIDEO CAROUSEL
+═══════════════════════════════════ */
+var vcIndex = 0;
+var vcCards = [];
+
+function vcInit() {
+  vcCards = Array.from(document.querySelectorAll('.vc-card'));
+  vcRender();
+}
+
+function vcMove(dir) {
+  vcIndex = (vcIndex + dir + vcCards.length) % vcCards.length;
+  vcRender();
+}
+
+function vcRender() {
+  var total = vcCards.length;
+  var spread = 800;
+  var depthStep = 80;
+  vcCards.forEach(function(card, i) {
+    var offset = i - vcIndex;
+    if (offset > total / 2) offset -= total;
+    if (offset < -total / 2) offset += total;
+    var absOff = Math.abs(offset);
+    var x = offset * spread;
+    var z = -absOff * depthStep;
+    var rotY = offset * -12;
+    var scale = 1 - absOff * 0.1;
+    var opacity = absOff === 0 ? 1 : absOff === 1 ? 0.72 : absOff === 2 ? 0.4 : 0.15;
+    var zIndex = total - absOff;
+    card.style.transform = 'translateX(' + x + 'px) translateZ(' + z + 'px) rotateY(' + rotY + 'deg) scale(' + scale + ')';
+    card.style.opacity = opacity;
+    card.style.zIndex = zIndex;
+    card.style.boxShadow = absOff === 0 ? '0 32px 80px rgba(0,0,0,0.7),0 0 0 1px rgba(201,169,110,0.25),0 0 40px rgba(201,169,110,0.08)' : '0 8px 24px rgba(0,0,0,0.4)';
+    card.style.pointerEvents = absOff <= 1 ? 'auto' : 'none';
+    card.dataset.center = absOff === 0 ? 'true' : 'false';
+    if (absOff !== 0) {
+      card.classList.remove('vc-center');
+      card.style.transition = 'transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94),opacity 0.55s,box-shadow 0.55s';
+    } else {
+      card.classList.add('vc-center');
+    }
+  });
+}
+
+/* Netflix hover on center card */
+document.querySelectorAll('.vc-card').forEach(function(card, i) {
+  card.addEventListener('click', function() { vcIndex = i; vcRender(); });
+  card.addEventListener('mousemove', function(e) {
+    if (card.dataset.center !== 'true') return;
+    var rect = card.getBoundingClientRect();
+    var dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    var dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+    card.style.transition = 'box-shadow 0.15s';
+    card.style.transform = 'translateX(0px) translateZ(30px) rotateX(' + (dy * -10) + 'deg) rotateY(' + (dx * 10) + 'deg) scale(1.06)';
+    card.style.boxShadow = '0 40px 100px rgba(0,0,0,0.8),0 0 0 1px rgba(201,169,110,0.4),0 0 60px rgba(201,169,110,0.12)';
+  });
+  card.addEventListener('mouseleave', function() {
+    if (card.dataset.center !== 'true') return;
+    card.style.transition = 'transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94),box-shadow 0.5s';
+    card.style.transform = 'translateX(0px) translateZ(0px) rotateY(0deg) scale(1)';
+    card.style.boxShadow = '0 32px 80px rgba(0,0,0,0.7),0 0 0 1px rgba(201,169,110,0.25),0 0 40px rgba(201,169,110,0.08)';
+  });
+});
+
+/* Touch swipe */
+var vcTouchX = 0;
+var vcStageEl = document.getElementById('vc-stage');
+if (vcStageEl) {
+  vcStageEl.addEventListener('touchstart', function(e) { vcTouchX = e.touches[0].clientX; }, { passive: true });
+  vcStageEl.addEventListener('touchend', function(e) {
+    var dx = vcTouchX - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 30) vcMove(dx > 0 ? 1 : -1);
+  }, { passive: true });
+}
+
+vcInit();
+
+/* ═══════�
+/* ═══════════════════════════════════
+   FORMS
+═══════════════════════════════════ */
+/* ═══════════════════════════════════
+   CART SYSTEM
+═══════════════════════════════════ */
+var cartItems = [];
+var discountPct = 0;
+var discountLabel = '';
+
+var MERCH_DATA = [
+  {name:'Classic Tee',      type:'Unisex · XS–XXL',      price:35, color:'c3'},
+  {name:'Tour Hoodie 2026', type:'Heavyweight · S–XL',    price:65, color:'c1'},
+  {name:'Altar Vinyl LP',   type:'180g · Signed',         price:28, color:'c5'},
+  {name:'Gold Logo Cap',    type:'One Size · Adjustable', price:22, color:'c4'},
+  {name:'Canvas Tote',      type:'Natural Canvas',        price:20, color:'c1'},
+];
+
+var COUPONS = { 'ESEOHE10': 10, 'TAPOUT20': 20, 'SOUL15': 15 };
+
+function addToCart(idx) {
+  var existing = cartItems.find(function(i) { return i.idx === idx; });
+  if (existing) { existing.qty++; }
+  else { cartItems.push({ idx: idx, qty: 1 }); }
+  updateCartUI();
+  var countEl = document.getElementById('cart-count');
+  if (countEl) countEl.textContent = cartItems.reduce(function(s,i){return s+i.qty;},0);
+  /* bounce the add button */
+  var btns = document.querySelectorAll('.merch-add:not(.merch-add-out)');
+  var btn = btns[idx];
+  if (btn) { btn.style.transform='scale(1.25)'; setTimeout(function(){btn.style.transform='scale(1)';},200); }
+}
+
+function removeFromCart(idx) {
+  cartItems = cartItems.filter(function(i){return i.idx!==idx;});
+  updateCartUI();
+  var countEl = document.getElementById('cart-count');
+  if (countEl) countEl.textContent = cartItems.reduce(function(s,i){return s+i.qty;},0)||'0';
+}
+
+function changeQty(idx, delta) {
+  var item = cartItems.find(function(i){return i.idx===idx;});
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(idx);
+  else { updateCartUI(); var c=document.getElementById('cart-count'); if(c) c.textContent=cartItems.reduce(function(s,i){return s+i.qty;},0); }
+}
+
+function updateCartUI() {
+  var listEl = document.getElementById('cart-list');
+  var emptyEl = document.getElementById('cart-empty');
+  if (!listEl) return;
+  if (cartItems.length === 0) {
+    emptyEl.style.display = 'flex';
+    listEl.innerHTML = '';
+    updateSummary();
+    return;
+  }
+  emptyEl.style.display = 'none';
+  listEl.innerHTML = cartItems.map(function(item) {
+    var d = MERCH_DATA[item.idx];
+    if (!d) return '';
+    return '<div class="cart-item">' +
+      '<div class="cart-item-thumb ' + d.color + '">' + d.name[0] + '</div>' +
+      '<div><p class="cart-item-name">' + d.name + '</p>' +
+      '<p class="cart-item-type">' + d.type + '</p>' +
+      '<div class="cart-item-qty">' +
+        '<button class="qty-btn" onclick="changeQty('+item.idx+',-1)">−</button>' +
+        '<span class="qty-num">'+item.qty+'</span>' +
+        '<button class="qty-btn" onclick="changeQty('+item.idx+',1)">+</button>' +
+      '</div></div>' +
+      '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem;">' +
+        '<p class="cart-item-price">$' + (d.price * item.qty).toFixed(2) + '</p>' +
+        '<button class="cart-item-remove" onclick="removeFromCart('+item.idx+')" title="Remove">×</button>' +
+      '</div></div>';
+  }).join('');
+  updateSummary();
+}
+
+function updateSummary() {
+  var subtotal = cartItems.reduce(function(s,i){var d=MERCH_DATA[i.idx];return s+(d?d.price*i.qty:0);},0);
+  var discount = subtotal * (discountPct / 100);
+  var shipping = subtotal > 75 || subtotal === 0 ? 0 : 5.99;
+  var total = subtotal - discount + shipping;
+  var sub = document.getElementById('s-subtotal');
+  var tot = document.getElementById('s-total');
+  var ship = document.getElementById('s-shipping');
+  var drow = document.getElementById('s-discount-row');
+  var dlbl = document.getElementById('s-discount-label');
+  var dval = document.getElementById('s-discount-val');
+  if (sub) sub.textContent = '$' + subtotal.toFixed(2);
+  if (tot) tot.textContent = '$' + total.toFixed(2);
+  if (ship) ship.textContent = shipping === 0 ? 'FREE' : '$' + shipping.toFixed(2);
+  if (drow) drow.style.display = discountPct > 0 ? 'flex' : 'none';
+  if (dlbl) dlbl.textContent = discountLabel + ' (−' + discountPct + '%)';
+  if (dval) dval.textContent = '−$' + discount.toFixed(2);
+}
+
+function applyCoupon() {
+  var code = (document.getElementById('coupon-input').value || '').trim().toUpperCase();
+  var msgEl = document.getElementById('coupon-msg');
+  if (COUPONS[code]) {
+    discountPct = COUPONS[code];
+    discountLabel = code;
+    msgEl.textContent = '✓ ' + code + ' applied — ' + discountPct + '% off!';
+    msgEl.style.color = 'var(--gold)';
+    msgEl.style.display = 'block';
+    updateSummary();
+  } else {
+    msgEl.textContent = '✗ Invalid code. Try ESEOHE10, TAPOUT20 or SOUL15.';
+    msgEl.style.color = 'rgba(245,240,232,0.4)';
+    msgEl.style.display = 'block';
+  }
+}
+
+function toggleCart() {
+  document.getElementById('cart-overlay').classList.toggle('open');
+  updateCartUI();
+}
+function closeCart() {
+  document.getElementById('cart-overlay').classList.remove('open');
+}
+
+/* Wire add-to-cart buttons to cart data */
+document.querySelectorAll('.merch-add:not(.merch-add-out)').forEach(function(btn, i) {
+  btn.addEventListener('click', function() { addToCart(i); });
+});
+
+/* Shop filters */
+document.querySelectorAll('.shop-filter').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.shop-filter').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+  });
+});
+
+function toggleTheme() {
+  var isLight = document.body.classList.toggle('light-mode');
+  document.getElementById('icon-sun').style.display = isLight ? 'none' : 'block';
+  document.getElementById('icon-moon').style.display = isLight ? 'block' : 'none';
+  document.getElementById('m-icon-sun').style.display = isLight ? 'none' : 'block';
+  document.getElementById('m-icon-moon').style.display = isLight ? 'block' : 'none';
+  var logo = document.querySelector('.nav-logo');
+  if (logo) {
+    logo.onmouseover = function() { this.style.color = 'var(--gold)'; };
+    logo.onmouseout = function() { this.style.color = 'var(--white)'; };
+  }
+}
+
+function openStreamOverlay() {
+  var o = document.getElementById('stream-overlay');
+  o.style.pointerEvents = 'auto';
+  o.style.opacity = '1';
+}
+function closeStreamOverlay() {
+  var o = document.getElementById('stream-overlay');
+  o.style.opacity = '0';
+  o.style.pointerEvents = 'none';
+}
+
+function handleForm(e) {
+  e.preventDefault();
+  document.getElementById('form-msg').style.display = 'block';
+  e.target.reset();
+}
+function handleNewsletterForm(e) {
+  e.preventDefault();
+  document.getElementById('nl-msg').style.display = 'block';
+  e.target.reset();
+}
+</script>
+<!-- STREAM OVERLAY -->
+<div id="stream-overlay" onclick="closeStreamOverlay()" style="position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.4s;">
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);"></div>
+  <div onclick="event.stopPropagation()" style="position:relative;z-index:1;text-align:center;padding:3rem 2.5rem;max-width:480px;width:90%;">
+    <p style="font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">Stream Eseohe</p>
+    <h2 style="font-family:var(--serif);font-size:clamp(2rem,6vw,3rem);font-weight:300;line-height:1.1;margin-bottom:0.5rem;">Listen on your<br>favourite platform</h2>
+    <p style="font-size:0.82rem;color:var(--white-dim);margin-bottom:2.5rem;font-family:var(--serif);font-style:italic;">All music available now</p>
+
+    <div style="display:flex;flex-direction:column;gap:0.75rem;">
+
+      <a href="#" target="_blank" rel="noopener" class="stream-platform-btn" style="background:rgba(245,240,232,0.06);border:1px solid rgba(245,240,232,0.12);border-radius:14px;padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--white);transition:background 0.25s,border-color 0.25s;" onmouseover="this.style.background='rgba(201,169,110,0.1)';this.style.borderColor='rgba(201,169,110,0.3)'" onmouseout="this.style.background='rgba(245,240,232,0.06)';this.style.borderColor='rgba(245,240,232,0.12)'">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="var(--gold)" stroke-width="1.2"/><path d="M7 14.5c2.5-1 5.5-1 8 0" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round"/><path d="M6 11.5c3-1.2 7-1.2 10 0" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round"/><path d="M7.5 8.5c2.5-.8 5.5-.8 8 0" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <div style="text-align:left;">
+          <p style="font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--white-dim);margin-bottom:2px;">Stream on</p>
+          <p style="font-size:1rem;font-weight:600;letter-spacing:0.05em;">Spotify</p>
+        </div>
+        <svg style="margin-left:auto;opacity:0.4;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <a href="#" target="_blank" rel="noopener" class="stream-platform-btn" style="background:rgba(245,240,232,0.06);border:1px solid rgba(245,240,232,0.12);border-radius:14px;padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--white);transition:background 0.25s,border-color 0.25s;" onmouseover="this.style.background='rgba(201,169,110,0.1)';this.style.borderColor='rgba(201,169,110,0.3)'" onmouseout="this.style.background='rgba(245,240,232,0.06)';this.style.borderColor='rgba(245,240,232,0.12)'">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="var(--gold)" stroke-width="1.2"/><circle cx="9" cy="15" r="2.5" stroke="var(--gold)" stroke-width="1.2"/><circle cx="15.5" cy="14" r="2.5" stroke="var(--gold)" stroke-width="1.2"/><path d="M11.5 15V8l6.5-1.5v2L11.5 10" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div style="text-align:left;">
+          <p style="font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--white-dim);margin-bottom:2px;">Stream on</p>
+          <p style="font-size:1rem;font-weight:600;letter-spacing:0.05em;">Apple Music</p>
+        </div>
+        <svg style="margin-left:auto;opacity:0.4;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <a href="#" target="_blank" rel="noopener" class="stream-platform-btn" style="background:rgba(245,240,232,0.06);border:1px solid rgba(245,240,232,0.12);border-radius:14px;padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--white);transition:background 0.25s,border-color 0.25s;" onmouseover="this.style.background='rgba(201,169,110,0.1)';this.style.borderColor='rgba(201,169,110,0.3)'" onmouseout="this.style.background='rgba(245,240,232,0.06)';this.style.borderColor='rgba(245,240,232,0.12)'">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" stroke="var(--gold)" stroke-width="1.2"/><path d="M10 9.5l5 2.5-5 2.5V9.5z" fill="var(--gold)"/></svg>
+        <div style="text-align:left;">
+          <p style="font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--white-dim);margin-bottom:2px;">Watch on</p>
+          <p style="font-size:1rem;font-weight:600;letter-spacing:0.05em;">YouTube</p>
+        </div>
+        <svg style="margin-left:auto;opacity:0.4;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+    </div>
+
+    <button onclick="closeStreamOverlay()" style="margin-top:2rem;background:none;border:none;cursor:pointer;font-family:var(--sans);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--white-dim);transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--white-dim)'">✕ &nbsp;Close</button>
+  </div>
+</div>
+
+<!-- CART OVERLAY (full-page) -->
+<div id="cart-overlay">
+  <div class="cart-page">
+    <div class="cart-page-nav">
+      <span class="cart-page-logo">ESEOHE</span>
+      <button onclick="closeCart()" class="cart-close" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-page-body">
+      <div class="cart-page-left">
+        <p class="section-eyebrow" style="margin-bottom:0.5rem;">Official Store</p>
+        <h2 style="font-family:var(--serif);font-size:2.4rem;font-weight:300;margin-bottom:2rem;">Your Cart</h2>
+
+        <div id="cart-empty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;border:1px solid var(--border);border-radius:20px;text-align:center;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(245,240,232,0.15)" stroke-width="1" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <p style="margin-top:1rem;font-size:0.85rem;color:var(--white-dim);">Your cart is empty.</p>
+          <button onclick="closeCart()" class="btn-primary" style="margin-top:1.5rem;font-size:0.7rem;padding:0.75rem 1.8rem;">Continue Shopping</button>
+        </div>
+
+        <div id="cart-list"></div>
+      </div>
+
+      <div class="cart-page-right">
+        <div class="cart-summary">
+          <h3 style="font-family:var(--serif);font-size:1.3rem;font-weight:300;margin-bottom:1.5rem;">Order Summary</h3>
+
+          <div class="coupon-wrap">
+            <label style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.5rem;">Discount Code</label>
+            <div class="coupon-row">
+              <input id="coupon-input" type="text" placeholder="Enter code" class="form-input" style="border-radius:10px;padding:0.65rem 0.9rem;font-size:0.82rem;">
+              <button onclick="applyCoupon()" class="btn-primary" style="padding:0.65rem 1.1rem;font-size:0.65rem;border-radius:10px;white-space:nowrap;">Apply</button>
+            </div>
+            <p id="coupon-msg" style="font-size:0.72rem;margin-top:0.5rem;display:none;"></p>
+          </div>
+
+          <div class="summary-lines">
+            <div class="summary-line"><span>Subtotal</span><span id="s-subtotal">$0.00</span></div>
+            <div class="summary-line" id="s-discount-row" style="display:none;color:var(--gold);"><span id="s-discount-label">Discount</span><span id="s-discount-val">−$0.00</span></div>
+            <div class="summary-line"><span>Shipping</span><span id="s-shipping">FREE</span></div>
+            <div class="summary-line summary-total"><span>Total</span><span id="s-total">$0.00</span></div>
+          </div>
+
+          <button class="btn-primary" style="width:100%;padding:1rem;font-size:0.78rem;letter-spacing:0.15em;border-radius:14px;margin-top:1.5rem;">Checkout</button>
+          <p style="font-size:0.62rem;color:var(--white-dim);text-align:center;margin-top:0.75rem;letter-spacing:0.04em;">Secure checkout · Free returns · Ships worldwide</p>
+          <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);">
+            <button onclick="closeCart()" style="background:none;border:none;cursor:pointer;color:var(--white-dim);font-family:var(--sans);font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;width:100%;text-align:center;transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--white-dim)'">← Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
